@@ -17,7 +17,11 @@ My path is non-traditional: college coursework in computer science and informati
   - Results will be benchmarked: pre-registered seeds, held-out tests, confidence intervals, and failures reported. There are no landing-accuracy numbers yet.
   - [How it works](https://collincraig.dev/work/precision-landing-lab/)
 - **[Morrowdock](https://morrowdock.app)** *(private beta)* — The open learning studio. I direct the AI agents that build it. Its open-source library is [MartyGraphics](https://github.com/morrowdock/martygraphics) *(early preview)*, a Swift library for interactive 2D and 3D teaching visuals.
-- **pymavlink** — [PR #1321](https://github.com/ArduPilot/pymavlink/pull/1321) (open): write NaN in the Mission Planner spelling in waypoint files.
+- **ArduPilot ecosystem & open-source PRs** *(open, AI-assisted with local SITL / unit-test verification)*:
+  - **ArduPilot (C++)** — [PR #35437](https://github.com/ArduPilot/ardupilot/pull/35437): end `LOG_REQUEST_LIST` cleanly on empty ranges (fixes [#24940](https://github.com/ArduPilot/ardupilot/issues/24940)).
+  - **Mission Planner (C#)** — [PR #3899](https://github.com/ArduPilot/MissionPlanner/pull/3899) (schema-valid GPX 1.1 export), [PR #3900](https://github.com/ArduPilot/MissionPlanner/pull/3900) (invariant-culture log exports).
+  - **pymavlink (Python)** — [PR #1321](https://github.com/ArduPilot/pymavlink/pull/1321) (`NaN` waypoint compatibility), [PR #1350](https://github.com/ArduPilot/pymavlink/pull/1350) (CSV tab separator alias), [PR #1351](https://github.com/ArduPilot/pymavlink/pull/1351) (UTC timestamps in `mavtogpx`).
+  - **Home Assistant docs** — [PR #50588](https://github.com/home-assistant/home-assistant.io/pull/50588): Matter troubleshooting for multi-interface hosts.
 - **FAA Part 107** — exam in December 2026.
 
 ## How I work
