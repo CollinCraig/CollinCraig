@@ -6,7 +6,7 @@ Embry-Riddle UAS student · ArduPilot simulation and flight-log tooling
 
 I work on ArduPilot in simulation: a landing controller that I wrote by hand, the simulator harness that tests it, and a benchmark for flight-log triage. All of it is simulation so far. Nothing here has flown on hardware.
 
-My path is non-traditional: college coursework in computer science and information security, IT work, and years of building software. The degree is in progress: a B.S. in Uncrewed and Autonomous Systems at Embry-Riddle, expected 2028.
+My path is non-traditional: college coursework in computer science and information security, IT work, and years of building software. The degree is in progress: a B.S. in Uncrewed and Autonomous Systems at Embry-Riddle. Target graduation: Summer 2028.
 
 ## ArduPilot simulation work
 
@@ -21,7 +21,7 @@ My path is non-traditional: college coursework in computer science and informati
 
 ## Upstream pull requests
 
-AI-assisted, each checked with local SITL runs or unit tests. States as of 2026-11-29.
+AI-assisted, each checked with local SITL runs or unit tests. States as of 2026-11-30.
 
 - **Mission Planner (C#)**
   - [PR #3900](https://github.com/ArduPilot/MissionPlanner/pull/3900): invariant-culture numbers in log exports. Merged.
@@ -34,7 +34,7 @@ AI-assisted, each checked with local SITL runs or unit tests. States as of 2026-
   - [PR #1350](https://github.com/ArduPilot/pymavlink/pull/1350): `mavlogdump` honors the CSV tab separator alias. Open.
   - [PR #1351](https://github.com/ArduPilot/pymavlink/pull/1351): `mavtogpx` writes track timestamps in UTC. Open.
 - **ros2/rosbag2 (C++)**
-  - [PR #2575](https://github.com/ros2/rosbag2/pull/2575): always end the zstd frame in `ZstdCompressor::compress_uri`. Open.
+  - [PR #2575](https://github.com/ros2/rosbag2/pull/2575): always end the zstd frame in `ZstdCompressor::compress_uri`. Merged.
 - **Home Assistant docs**
   - [PR #50588](https://github.com/home-assistant/home-assistant.io/pull/50588): Matter troubleshooting for hosts with several network interfaces. Open.
 
@@ -47,9 +47,9 @@ AI-assisted, each checked with local SITL runs or unit tests. States as of 2026-
 
 I use AI coding agents for most platform, packaging and documentation work, and I say so in each repository. With them, my job is direction, review and saying no. The landing controller is the exception: I wrote that code by hand, and the Git history of [landing-pilot](https://github.com/CollinCraig/landing-pilot) keeps my commits apart from the agents' commits. [Flight Day](https://collincraig.dev/work/flight-day/), [Precision Landing Lab](https://collincraig.dev/work/precision-landing-lab/), [Morrowdock](https://collincraig.dev/work/morrowdock/) and [MartyGraphics](https://collincraig.dev/work/martygraphics/) each have a short "How it works" page. Before AI tools, I built and ran servers for gaming communities (Lua, SQL, Linux, virtual machines).
 
-FAA Part 107: exam in December 2026.
+FAA Part 107 remote pilot certificate: in progress.
 
-I'm open to forward deployed and applied-AI engineering roles, and to fixed-scope projects. I'm also open to internships and student roles in autonomy software, embedded systems and hardware, including testing, simulation and integration. Open to relocation.
+Open to simulation, flight-test and tooling internships, and to applied AI roles. Also open to forward deployed and applied-AI engineering roles, especially in autonomy, robotics and infrastructure, and to fixed-scope projects. Open to relocation.
 
 [LinkedIn](https://www.linkedin.com/in/collin-c/) · [X](https://x.com/CollinCraigAI)
 
