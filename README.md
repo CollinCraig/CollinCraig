@@ -13,7 +13,7 @@ Embry-Riddle Uncrewed and Autonomous Systems student (Summer 2028; Part 107 in p
 
 ## Upstream pull requests
 
-- **Merged:** [ros2/rosbag2#2575](https://github.com/ros2/rosbag2/pull/2575) (C++, finish zstd frame in `ZstdCompressor::compress_uri`), [ArduPilot/MissionPlanner#3900](https://github.com/ArduPilot/MissionPlanner/pull/3900) (C#, invariant-culture log exports), [ArduPilot/pymavlink#1350](https://github.com/ArduPilot/pymavlink/pull/1350) (Python, `mavlogdump` tab separator alias).
+- **Merged:** [ros2/rosbag2#2575](https://github.com/ros2/rosbag2/pull/2575) (C++, finish zstd frame in `ZstdCompressor::compress_uri`), [ArduPilot/MissionPlanner#3900](https://github.com/ArduPilot/MissionPlanner/pull/3900) & [#3901](https://github.com/ArduPilot/MissionPlanner/pull/3901) (C#, invariant-culture log exports & KML writer encoding), [ArduPilot/pymavlink#1350](https://github.com/ArduPilot/pymavlink/pull/1350) & [#1321](https://github.com/ArduPilot/pymavlink/pull/1321) (Python, `mavlogdump` tab alias & `NaN` waypoint spelling).
 - **Open:** [ArduPilot/ardupilot#35437](https://github.com/ArduPilot/ardupilot/pull/35437) (C++, empty log-list termination), [foxglove/mcap#1968](https://github.com/foxglove/mcap/pull/1968) (Python, ULog UTF-8 char decoding), [PX4/pyulog#136](https://github.com/PX4/pyulog/pull/136) (Python, `ulog2csv` out-of-range time slice).
 
 ## Other projects
