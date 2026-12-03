@@ -1,6 +1,6 @@
 # Hi, I'm Collin
 
-**[collincraig.dev](https://collincraig.dev)** · X [@CollinCraigAI](https://x.com/CollinCraigAI) · YouTube [@collincraigai](https://youtube.com/@collincraigai)
+**[collincraig.dev](https://collincraig.dev)** · X [@CollinCraigAI](https://x.com/CollinCraigAI)
 
 Embry-Riddle UAS student · ArduPilot simulation and flight-log tooling
 
