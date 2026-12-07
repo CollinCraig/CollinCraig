@@ -1,6 +1,6 @@
 # Hi, I'm Collin
 
-**[collincraig.dev](https://collincraig.dev)** · [LinkedIn](https://www.linkedin.com/in/collin-c/) · [X (@CollinKCraig)](https://x.com/CollinKCraig)
+**[collincraig.dev](https://collincraig.dev)** · [LinkedIn](https://www.linkedin.com/in/collin-c/)
 
 Embry-Riddle Uncrewed and Autonomous Systems student (Summer 2028; Part 107 exam passed, IACRA pending). I started writing Lua for game servers in 2013 and now work on ArduPilot simulation, flight logs, and verification tooling.
 
