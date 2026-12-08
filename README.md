@@ -2,7 +2,7 @@
 
 **[collincraig.dev](https://collincraig.dev)** · [LinkedIn](https://www.linkedin.com/in/collin-c/)
 
-Embry-Riddle Uncrewed and Autonomous Systems student (Junior standing, Summer 2028; FAA Part 107 Remote Pilot). I started writing Lua for game servers in 2013 and now work on ArduPilot simulation, flight logs, and verification tooling.
+Embry-Riddle UAS student (junior) & FAA Part 107 pilot. Autonomous flight software, custom carrier PCBs, and verification across ArduPilot, PX4, and MAVLink.
 
 ## ArduPilot simulation and flight logs
 
