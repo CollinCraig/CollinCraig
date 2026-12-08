@@ -25,6 +25,13 @@ Embry-Riddle UAS student (junior) & FAA Part 107 pilot. Autonomous flight softwa
 
 **Open (as of 2026-12-08):** [ArduPilot/ardupilot#35437](https://github.com/ArduPilot/ardupilot/pull/35437) (C++, stops empty `LOG_REQUEST_LIST` ranges from looping), [ros2/rclcpp#3471](https://github.com/ros2/rclcpp/pull/3471) (C++, lets `EventsCBGExecutor` block again after `cancel()` during spin), and [ros2/ros2cli#1393](https://github.com/ros2/ros2cli/pull/1393) (Python, escapes user-provided text in `ros2 pkg create`).
 
+## Background & Timeline
+
+- **Jan 2013 - Oct 2015 | Volunteer Developer, The Cube Server Charity:** Lua server updates and website/server security fixes for a 501(c)(3) nonprofit game-server community (Minecraft & Garry's Mod), alongside early freelance Lua scripting.
+- **May 2016 - Aug 2025 | IT Support Technician (Part-Time), The Goddard School:** Deployed and maintained computers, printers, local network hardware, and security cameras; diagnosed device and connectivity faults for staff.
+- **Jan 2020 - Dec 2023 | Software Developer (Multiplayer Game Server, Lua/SQL), Self-Employed:** Sole developer for a custom FiveM multiplayer server (grown out of ongoing freelance Lua development), owning live Lua gameplay systems, SQL economy schemas, and an automated SQL cash-anomaly check that caught money-duplication exploits.
+- **2026 - Expected Aug 2028 | Embry-Riddle Aeronautical University (Daytona Beach, FL):** Full-time B.S. in Uncrewed & Autonomous Systems (Junior Standing), FAA Part 107 Remote Pilot Certificate, building ArduPilot SITL/Rust/Lua tooling, 11 merged upstream robotics PRs, and Holybro X500 V2 hardware/PCBs.
+
 ## Other projects
 
 - **[Flight Day](https://github.com/CollinCraig/flightday)**: Rocket-launch countdown alarm and morning briefing app (Apache-2.0).
