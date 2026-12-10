@@ -15,22 +15,22 @@ Embry-Riddle UAS student (junior) & FAA Part 107 pilot. Autonomous flight softwa
 
 ## Upstream pull requests
 
-**12 merged upstream PRs** across PX4, MAVSDK, ROS 2, Foxglove, and ArduPilot as of 2026-12-09 (latest: [mavlink/MAVSDK#3263](https://github.com/mavlink/MAVSDK/pull/3263), unregistering the `ArmAuthorizerServerImpl` command handler in `deinit()` to stop a heap-use-after-free). Full ledger and test limits: [collincraig.dev/work-with-me](https://collincraig.dev/work-with-me/).
+**13 merged upstream PRs** across PX4, MAVSDK, ROS 2, Foxglove, and ArduPilot as of 2026-12-10 (latest: [rmackay9/AP_MCP#3](https://github.com/rmackay9/AP_MCP/pull/3), measuring `move_relative` and `move_velocity` altitude above home via `global.alt_rel_m` instead of EKF-origin `-local.down_m` in ArduPilot's Rust MCP server). Full ledger and test limits: [collincraig.dev/work-with-me](https://collincraig.dev/work-with-me/).
 
-**Spotlight (4 of 12 merged):**
+**Spotlight (4 of 13 merged):**
 - **[mavlink/MAVSDK#3261](https://github.com/mavlink/MAVSDK/pull/3261)** (C++): Fixed `IN_PROGRESS` command-ack handling across 12 blocking calls (stopping stack-use-after-return and double promise sets) and fixed `Calibration::cancel()` holding its mutex while waiting (19/20 new tests fail on main).
 - **[PX4/PX4-Autopilot#30226](https://github.com/PX4/PX4-Autopilot/pull/30226)** (C++): Kept `STATUSTEXT` intact across full 50-char wire boundaries and missing chunks in `MavlinkStatustextHandler` (3 failing tests on main, 10/10 passing after fix).
 - **[ros2/rosbag2#2575](https://github.com/ros2/rosbag2/pull/2575)** (C++): Finished the zstd frame at the 128 KiB boundary in `ZstdCompressor::compress_uri`.
 - **[foxglove/mcap#1968](https://github.com/foxglove/mcap/pull/1968)** (Python): Decoded ULog `char[]` arrays as UTF-8 up to the first NUL byte in `ulog2mcap` (4,280 fixture messages verified, 1 changed).
 
-**Open (as of 2026-12-09):** [ArduPilot/ardupilot#35437](https://github.com/ArduPilot/ardupilot/pull/35437) (C++, stops empty `LOG_REQUEST_LIST` ranges from looping), [ros2/rclcpp#3471](https://github.com/ros2/rclcpp/pull/3471) (C++, lets `EventsCBGExecutor` block again after `cancel()` during spin), and [ros2/ros2cli#1393](https://github.com/ros2/ros2cli/pull/1393) (Python, escapes user-provided text in `ros2 pkg create`).
+**Open (as of 2026-12-10):** [ArduPilot/ardupilot#35437](https://github.com/ArduPilot/ardupilot/pull/35437) (C++, stops empty `LOG_REQUEST_LIST` ranges from looping), [ros2/rclcpp#3471](https://github.com/ros2/rclcpp/pull/3471) (C++, lets `EventsCBGExecutor` block again after `cancel()` during spin), and [ros2/ros2cli#1393](https://github.com/ros2/ros2cli/pull/1393) (Python, escapes user-provided text in `ros2 pkg create`).
 
 ## Background & Timeline
 
 - **Jan 2013 - Oct 2015 | Volunteer Developer, The Cube Server Charity:** Lua server updates and website/server security fixes for a 501(c)(3) nonprofit game-server community (Minecraft & Garry's Mod), alongside early freelance Lua scripting.
 - **May 2016 - Aug 2025 | IT Support Technician (Part-Time), The Goddard School:** Deployed and maintained computers, printers, local network hardware, and security cameras; diagnosed device and connectivity faults for staff.
 - **Jan 2020 - Dec 2023 | Software Developer (Multiplayer Game Server, Lua/SQL), Self-Employed:** Sole developer for a custom FiveM multiplayer server (grown out of ongoing freelance Lua development), owning live Lua gameplay systems, SQL economy schemas, and an automated SQL cash-anomaly check that caught money-duplication exploits.
-- **2026 - Expected Aug 2028 | Embry-Riddle Aeronautical University (Daytona Beach, FL):** Full-time B.S. in Uncrewed & Autonomous Systems (Junior Standing), FAA Part 107 Remote Pilot Certificate, building ArduPilot SITL/Rust/Lua tooling, 12 merged upstream robotics PRs, and Holybro X500 V2 hardware/PCBs.
+- **2026 - Expected Aug 2028 | Embry-Riddle Aeronautical University (Daytona Beach, FL):** Full-time B.S. in Uncrewed & Autonomous Systems (Junior Standing), FAA Part 107 Remote Pilot Certificate, building ArduPilot SITL/Rust/Lua tooling, 13 merged upstream robotics PRs, and Holybro X500 V2 hardware/PCBs.
 
 ## Other projects
 
