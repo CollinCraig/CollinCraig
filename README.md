@@ -16,7 +16,7 @@ My flight testing so far has been in simulation, with no hardware flights yet. I
 
 ## Upstream fixes
 
-**14 merged upstream PRs** across PX4, MAVSDK, ROS 2, Foxglove, ArduPilot, and AP_MCP ([full list](https://collincraig.dev/work-with-me/#upstream)). Four highlights:
+**15 merged upstream PRs** across PX4, MAVSDK, ROS 2, Foxglove, ArduPilot, and AP_MCP ([full list](https://collincraig.dev/work-with-me/#upstream)). Four highlights:
 
 - **[mavlink/MAVSDK#3261](https://github.com/mavlink/MAVSDK/pull/3261)** (C++): Waits for the final ack after `IN_PROGRESS` across 12 blocking calls and avoids holding the mutex during `Calibration::cancel()`.
 - **[PX4/PX4-Autopilot#30226](https://github.com/PX4/PX4-Autopilot/pull/30226)** (C++): Keeps full 50-char `STATUSTEXT` payloads intact and prevents missing-chunk corruption in `MavlinkStatustextHandler`.
