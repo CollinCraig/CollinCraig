@@ -2,9 +2,9 @@
 
 **[collincraig.dev](https://collincraig.dev)** · [LinkedIn](https://www.linkedin.com/in/collin-c/)
 
-I study Uncrewed and Autonomous Systems at Embry-Riddle (junior standing, graduating Aug 2028) and hold an FAA Part 107 Remote Pilot Certificate. I started writing Lua for game servers in 2013, which made jumping into ArduPilot Lua scripting feel natural. Open to simulation, flight-test, and tooling internships, or applied-AI robotics roles (happy to relocate).
+I study Uncrewed and Autonomous Systems at Embry-Riddle (junior standing, graduating Aug 2028) and hold an FAA Part 107 Remote Pilot Certificate. I started writing Lua for game servers in 2013, which made jumping into ArduPilot Lua scripting feel natural. Open to applied AI, evals, and forward-deployed roles alongside simulation and flight-test internships (Florida, US remote, or relocation).
 
-My flight testing so far has been in simulation, with no hardware flights yet. I wrote the Lua landing controller below by hand; for the test harnesses, tools, and upstream PRs, I use AI coding agents, review the diffs, and run the tests locally.
+I wrote the ArduPilot Lua landing controller (`prec_land_fsm.lua`) by hand. Across my other tooling, eval benchmarks, apps, and upstream PRs, I use Claude Code, Codex, and Gemini, verify changes locally with deterministic tests and evals, and ship upstream fixes through maintainer review. Flight testing so far is SITL simulation (no hardware flights yet; X500 V2 carrier hardware is on the bench).
 
 ## Robotics and simulation
 
@@ -16,12 +16,13 @@ My flight testing so far has been in simulation, with no hardware flights yet. I
 
 ## Upstream fixes
 
-**14 merged upstream PRs** across PX4, MAVSDK, ROS 2, Foxglove, ArduPilot, and AP_MCP ([full list](https://collincraig.dev/work-with-me/#upstream)). Four highlights:
+**16 merged upstream PRs across 10 repositories** (15 across `PX4-Autopilot`, `pyulog`, `MAVSDK`, `ros2/rosbag2`, `ros2/ros2cli`, `foxglove/mcap`, `pymavlink`, `MissionPlanner`, and `rmackay9/AP_MCP`, plus a desktop-app fix in `pingdotgg/t3code`; [full list](https://collincraig.dev/work-with-me/#upstream)). Five highlights:
 
 - **[mavlink/MAVSDK#3261](https://github.com/mavlink/MAVSDK/pull/3261)** (C++): Waits for the final ack after `IN_PROGRESS` across 12 blocking calls and avoids holding the mutex during `Calibration::cancel()`.
 - **[PX4/PX4-Autopilot#30226](https://github.com/PX4/PX4-Autopilot/pull/30226)** (C++): Keeps full 50-char `STATUSTEXT` payloads intact and prevents missing-chunk corruption in `MavlinkStatustextHandler`.
 - **[ros2/rosbag2#2575](https://github.com/ros2/rosbag2/pull/2575)** (C++): Finishes zstd frames cleanly at exact 128 KiB file boundaries in `ZstdCompressor::compress_uri`.
 - **[ArduPilot/pymavlink#1351](https://github.com/ArduPilot/pymavlink/pull/1351)** (Python): Switches `mavtogpx.py` from `time.localtime()` to `time.gmtime()` so `Z`-suffixed GPX timestamps emit UTC outside UTC time zones.
+- **[pingdotgg/t3code#55475](https://github.com/pingdotgg/t3code/pull/55475)** (TypeScript/Electron): Fixes typing failing inside same-site cross-origin preview iframes via Electron 44 / Chromium CDP focus traversal.
 
 ## Earlier work and other software
 
