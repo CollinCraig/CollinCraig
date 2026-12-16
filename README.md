@@ -2,44 +2,43 @@
 
 **[collincraig.dev](https://collincraig.dev)**
 
-I'm a UAS student at Embry-Riddle (B.S. in Uncrewed and Autonomous Systems, junior standing, target graduation Summer 2028) with an FAA Part 107 Remote Pilot Certificate. I started writing Lua for game servers in 2013, so ArduPilot Lua scripting felt familiar from day one. Open to simulation, verification, hardware-bench, and flight-test roles, plus applied AI and eval tooling (Florida, US remote, or relocation).
+I'm a UAS student at Embry-Riddle Worldwide (B.S. in Uncrewed and Autonomous Systems, graduating August 2028) with an FAA Part 107 Remote Pilot Certificate. Most of what I build sits around ArduPilot and PX4: simulation, flight-log analysis, safety checks between a companion computer and the flight controller, and bench bring-up of my own X500 V2. I started writing Lua for game servers in 2013, so ArduPilot Lua scripting felt familiar from the start.
 
-I wrote the ArduPilot Lua landing controller (`prec_land_fsm.lua`) by hand. For my other tooling and upstream PRs, I draft with Claude Code, Codex, and Gemini, verify locally with tests, and ship through maintainer review. My X500 V2 build is bench-verified subsystem by subsystem and hasn't flown yet; the Rev 1.1 carrier PCBs are fabricated and not yet powered on.
+I'm open to work trials, internships and full-time roles in simulation, verification, hardware bench and flight test work (Florida, US remote, or relocation).
 
-## Hardware bench (X500 V2, unflown)
+## A few bugs worth telling
 
-All bench checks below ran on real hardware with no props, motors, or flight battery attached. Logs live in [x500-v2-bringup/verification](https://github.com/CollinCraig/x500-v2-bringup/tree/main/verification).
+- **A speed limit that didn't stick ([sitl-mcp-guard](https://github.com/CollinCraig/sitl-mcp-guard)).** My safety gate approved a 3 m/s leg, and Copter SITL flew it at 5.54 m/s. The speed command went out before the first position target after takeoff, and `GUIDED` dropped it. The offline fake vehicle could never have shown this. Sending the position target first fixed it, and a test now pins that order.
+- **A benchmark that leaked its own answers ([sitl-log-triage](https://github.com/CollinCraig/sitl-log-triage)).** I built a fault-triage benchmark from blinded ArduPilot SITL logs. After release I found the logs still carried the MAVLink link counters, and since faults were injected with ground-station `PARAM_SET` packets, those counters alone gave away when every fault started. No scored system had read them, but I re-released the logs with both record types removed and wrote up what happened.
+- **Proving a denied command stayed denied ([mavguard-rs](https://github.com/CollinCraig/mavguard-rs)).** mavguard is a Rust MAVLink proxy that sits between companion software and the flight controller and drops anything outside a fixed policy. On a physical Pixhawk 6C I sent `PARAM_SET FENCE_ENABLE=0` through it, then read the parameter back from the autopilot to confirm the fence was still on, instead of trusting the proxy's own log.
+- **Catching a GPS dropout in CI ([flight-time-machine](https://github.com/CollinCraig/flight-time-machine)).** `ftm` grades ArduPilot and PX4 logs and compares a candidate flight against a baseline. Fly the same SITL hover with the GPS switched off for a few seconds and the diff fails on EKF failsafe events and time airborne without an absolute position, then exits nonzero so a pipeline stops.
 
-- **Pixhawk 6C:** Flashed ArduCopter 4.7.3. 165/165 profile parameters matched, two MAVFTP Lua safety scripts booted with 0 errors, dual-IMU EKF3 aligned.
-- **Telemetry and nav sensors:** 915 MHz SiK radio streaming attitude and Lua telemetry over RF, M10 GPS with dual compasses (indoors), and a MicoAir MTF-01P LiDAR plus optical flow on `SERIAL4` (0.32 to 1.97 m hand-pass, flow quality 72).
-- **Remote ID:** Holybro module on DroneCAN `CAN1` reporting `health=0 OK` (provisioning deferred to flight prep).
-- **Companion compute:** Raspberry Pi 5 + Hailo-8 on PCIe Gen 3 running YOLOv8s at 304 FPS (6.66 ms latency). An OV9281 global-shutter camera feeds the Hailo pipeline with 0 dropped frames. The Pi throttled on a 5V/3A brick during the benchmark, which backs the 5V/5A rail on the carrier PCB.
-- **[mavguard-rs](https://github.com/CollinCraig/mavguard-rs)** (Rust): MAVLink safety proxy between companion and flight controller. Native ARM64 build on the Pi 5 passed 350 frames from the physical Pixhawk with 0 CRC errors and denied 6/6 unsafe commands in under 1 ms (`FENCE_ENABLE` unchanged on readback). 194 CI tests, 32/32 SITL checks.
-- **[arduino-hil-bench](https://github.com/CollinCraig/arduino-hil-bench):** Open-loop MAVLink bench on an Arduino UNO R4 WiFi + LSM6DSOX IMU. Fixed an I2C bus hang, a TX FIFO overrun, and a DFU reset quirk; hash-chained audit log rejects scripted unsafe commands. 15 CI tests.
+## Hardware bench
 
-## Simulation and verification tools
-
-- **[sitl-log-triage](https://github.com/CollinCraig/sitl-log-triage):** ArduPilot SITL fault-triage benchmark on a 40-flight unseen holdout (28 single-fault runs across 7 classes, 12 clean, 0/28 fault parameter-map overlap). Three models scored 0.857 to 0.914 macro F1 with 0/12 clean flights flagged, vs. 0.376 for frozen rules that flagged 10/12 clean runs and didn't read 12 of the 28 fault channels. [v2.0.1](https://github.com/CollinCraig/sitl-log-triage/releases/tag/v2.0.1) re-blinded all 40 logs so a link-counter shortcut drops from 28/28 to 0/28; scores unchanged.
-- **[landing-pilot](https://github.com/CollinCraig/landing-pilot):** Hand-written ArduPilot Lua landing and abort state machine. Across [100 seeded SITL runs](https://github.com/CollinCraig/landing-pilot/tree/main/results/day5-dev-sweep-v1) with wind and sensor faults: 85 landed within 0.25 m (0.033 m median vs. 0.124 m for stock AUTO+LAND), 13 aborted safely, 2 missed.
-- **[sitl-mcp-guard](https://github.com/CollinCraig/sitl-mcp-guard):** Fail-closed safety gate and MCP server that checks geofence, limits, battery, and EKF/GPS health before commands reach ArduPilot SITL. 585 tests, 80/80 mutants killed, 14/14 live SITL checks.
-- **[flight-time-machine](https://github.com/CollinCraig/flight-time-machine):** ArduPilot `.bin` and PX4 `.ulg` log analyzer plus a CRC-16 serial bridge, with a differential fuzz harness checking the C99 core against a Python reference. 202 CI tests.
-- **[binlog-rs](https://github.com/CollinCraig/binlog-rs):** Safe Rust `.bin` parser (`#![forbid(unsafe_code)]`), 0 mismatches across 3.8M fields vs. `pymavlink`.
-- **[cleanroom-review](https://github.com/CollinCraig/cleanroom-review):** Python CLI for blind cross-vendor code review with redaction, leak detection, and schema-checked pass/fail gates. 243 CI tests.
+My X500 V2 is being brought up one subsystem at a time with no props, motors or flight battery: a Pixhawk 6C on ArduCopter with my Lua safety scripts loaded, a SiK telemetry radio, GPS and compasses, LiDAR and optical flow, DroneCAN Remote ID, and a Raspberry Pi 5 with a Hailo-8 running the camera pipeline. The most useful result so far was the Pi throttling on a 5V/3A supply during the vision run, which is why the carrier board I designed has a 5V/5A rail. Those Rev 1.1 carrier PCBs are fabricated but not powered on yet. The airframe is unflown. Bench logs are in [x500-v2-bringup](https://github.com/CollinCraig/x500-v2-bringup).
 
 ## Upstream fixes
 
-**25 merged upstream PRs:** 18 in robotics and UAS projects (`PX4-Autopilot`, `MAVSDK`, `pymavlink`, `MissionPlanner`, `ros2/rosbag2`, `ros2/ros2cli`, `pyulog`, `foxglove/mcap`, `rmackay9/AP_MCP`) and 7 in dev tooling (`pingdotgg/t3code`, `swk-tools/threebot`). [Full list](https://collincraig.dev/work-with-me/#upstream). A few highlights:
+- **[mavlink/MAVSDK#3263](https://github.com/mavlink/MAVSDK/pull/3263)** (C++): Fixed a heap-use-after-free when `ArmAuthorizer` was torn down, verified under AddressSanitizer with a new system test.
+- **[ros2/rosbag2#2575](https://github.com/ros2/rosbag2/pull/2575)** (C++): zstd frames now finish cleanly when the data lands exactly on the 128 KiB buffer boundary.
+- **[PX4/PX4-Autopilot#30226](https://github.com/PX4/PX4-Autopilot/pull/30226)** (C++): Full 50-character `STATUSTEXT` messages now arrive intact, and a missing chunk no longer corrupts the text.
 
-- **[mavlink/MAVSDK#3263](https://github.com/mavlink/MAVSDK/pull/3263)** (C++): Fixed an `ArmAuthorizer` teardown heap-use-after-free, verified under AddressSanitizer with a new system test.
-- **[mavlink/MAVSDK#3261](https://github.com/mavlink/MAVSDK/pull/3261)** (C++): Waits for the final ack after `IN_PROGRESS` across 12 blocking calls and fixed a `Calibration::cancel()` deadlock, with 20 system tests.
-- **[PX4/PX4-Autopilot#30226](https://github.com/PX4/PX4-Autopilot/pull/30226)** (C++): Keeps full 50-char `STATUSTEXT` messages intact and stops missing-chunk corruption.
-- **[PX4/PX4-Autopilot#30409](https://github.com/PX4/PX4-Autopilot/pull/30409)** (C++): Fixed the rover return estimate so it measures the destination being evaluated.
-- **[ArduPilot/MissionPlanner#3959](https://github.com/ArduPilot/MissionPlanner/pull/3959)** (C#): Keeps ADS-B callsigns when later SBS-1 messages leave the field empty.
-- **[ros2/rosbag2#2575](https://github.com/ros2/rosbag2/pull/2575)** (C++): Finishes zstd frames cleanly at exact 128 KiB buffer boundaries.
-- **[ArduPilot/pymavlink#1351](https://github.com/ArduPilot/pymavlink/pull/1351)** (Python): GPX timestamps now emit true UTC to match their `Z` suffix.
+More are listed on [my site](https://collincraig.dev/work-with-me/#upstream).
 
-## Earlier work and other software
+## Other repos
 
-I did Lua server updates and security fixes for a nonprofit game-server community (2013 to 2015) and part-time IT support at The Goddard School (workstations, printers, networking, cameras). From 2020 to 2023 I built and ran a custom FiveM server in Lua and SQL, including a cash-anomaly check that caught money-duplication exploits.
+- **[landing-pilot](https://github.com/CollinCraig/landing-pilot):** ArduPilot Lua landing and abort state machine, tested in seeded SITL runs with wind and sensor faults.
+- **[arduino-hil-bench](https://github.com/CollinCraig/arduino-hil-bench):** MAVLink bench on an Arduino UNO R4 WiFi with an IMU, where I chased down an I2C bus hang, a serial FIFO overrun and a DFU reset quirk.
+- **[binlog-rs](https://github.com/CollinCraig/binlog-rs):** ArduPilot `.bin` parser in safe Rust, checked field by field against `pymavlink`.
+- **[cleanroom-review](https://github.com/CollinCraig/cleanroom-review):** CLI for blind code review by a model from a different vendor than the one that wrote the change, with redaction and leak checks.
+- **[x500-autonomy-stack](https://github.com/CollinCraig/x500-autonomy-stack):** Companion-computer autonomy and an offline iPad field console for the X500, so far run against ArduCopter SITL and a software vehicle model only.
+
+## How I work
+
+I wrote the ArduPilot Lua landing controller (`prec_land_fsm.lua`) by hand. For my other tools and upstream PRs I draft with Claude Code, Codex and Gemini, check every change locally with tests, and ship through maintainer review.
+
+## Earlier work
+
+I did Lua server updates and security fixes for a nonprofit game-server community (2013 to 2015) and part-time IT support at The Goddard School (workstations, printers, networking and cameras). From 2020 to 2023 I built and ran a custom FiveM server in Lua and SQL, including a cash-anomaly check that caught money-duplication exploits.
 
 Outside robotics: **[Flight Day](https://github.com/CollinCraig/flightday)** (rocket-launch countdown and morning briefing app) and **[MartyGraphics](https://github.com/morrowdock/martygraphics)** (Swift library for interactive engineering visuals from my learning app [Morrowdock](https://morrowdock.app)).
