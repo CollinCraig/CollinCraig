@@ -39,6 +39,6 @@ I use Claude Code, Codex and Gemini for implementation and review. I write the f
 
 ## Earlier work
 
-I did Lua server updates and security fixes for a nonprofit game-server community (2013 to 2015) and part-time IT support at The Goddard School (workstations, printers, networking and cameras). From 2020 to 2023 I built and ran a custom FiveM server in Lua and SQL, including a balance check that caught duplicated in-game funds from an exploit.
+I did Lua server updates and security fixes for a nonprofit game-server community (2013 to 2015) and part-time IT support (workstations, printers, networking and cameras). From 2020 to 2023 I built and ran a custom FiveM server in Lua and SQL, including a balance check that caught duplicated in-game funds from an exploit.
 
 Outside robotics: **[Flight Day](https://github.com/CollinCraig/flightday)** (a launch-countdown wake-up system, in development) and **[MartyGraphics](https://github.com/morrowdock/martygraphics)** (a Swift library of 3D mechanism explainers, in early preview, from my learning app [Morrowdock](https://morrowdock.app)).
