@@ -6,6 +6,8 @@ I build flight software for drones, plus the tools that test and check it, mostl
 
 I'm a UAS student at Embry-Riddle Aeronautical University (B.S. in Uncrewed and Autonomous Systems, Expected Aug 2028) with an FAA Part 107 Remote Pilot Certificate. I started scripting Lua for game servers in 2013, so ArduPilot's Lua scripting felt familiar from the start.
 
+University of Colorado Boulder — Graduate Coursework in Computer Science (Starting Jan 2027)
+
 **[collincraig.dev](https://collincraig.dev)** · Open to internships, co-ops, work trials, and full-time roles in software engineering, applied AI, and robotics/autonomy (FL, US remote, or relocation).
 
 ## What I build
