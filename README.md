@@ -4,9 +4,9 @@
 
 I build flight software for drones, plus the tools that test and check it, mostly around ArduPilot and PX4.
 
-I'm a UAS student at Embry-Riddle Aeronautical University (B.S. in Uncrewed and Autonomous Systems, expected August 2028) with an FAA Part 107 Remote Pilot Certificate. I started scripting Lua for game servers in 2013, so ArduPilot's Lua scripting felt familiar from the start.
+I'm a UAS student at Embry-Riddle Aeronautical University (B.S. in Uncrewed and Autonomous Systems, Expected Aug 2028) with an FAA Part 107 Remote Pilot Certificate. I started scripting Lua for game servers in 2013, so ArduPilot's Lua scripting felt familiar from the start.
 
-**[collincraig.dev](https://collincraig.dev)** · Open to work trials, internships and full-time roles in simulation, verification, hardware bench and flight test work (Florida, US remote, or relocation).
+**[collincraig.dev](https://collincraig.dev)** · Open to internships, co-ops, work trials, and full-time roles in software engineering, applied AI, and robotics/autonomy (FL, US remote, or relocation).
 
 ## What I build
 
@@ -36,6 +36,6 @@ More on [my site](https://collincraig.dev/work-with-me/#upstream).
 
 ## How I work
 
-I use Claude Code, Codex and Gemini for implementation and review, starting from the failure case, reproducing results locally before anything merges, and shipping upstream fixes through maintainer review.
+I use Claude Code, Codex and Gemini for implementation and review. I write the failure case first, reproduce the result locally before anything merges, and ship upstream fixes through maintainer review.
 
 Outside robotics: [Flight Day](https://github.com/CollinCraig/flightday) (a launch-countdown wake-up system, in development) and [MartyGraphics](https://github.com/morrowdock/martygraphics) (3D mechanism explainers in Swift, early preview).
