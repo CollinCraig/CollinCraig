@@ -2,7 +2,7 @@
 
 # Hi, I'm Collin
 
-I build flight software for drones, plus the tools that test and check it, mostly around ArduPilot and PX4.
+Building reliable software across Applied AI and Autonomous Systems — agents, guardrails, simulation, and UAV autonomy.
 
 I'm a UAS student at Embry-Riddle Aeronautical University (B.S. in Uncrewed and Autonomous Systems, Expected Aug 2028) with an FAA Part 107 Remote Pilot Certificate. I started scripting Lua for game servers in 2013, so ArduPilot's Lua scripting felt familiar from the start.
 
